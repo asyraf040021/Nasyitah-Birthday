@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    margin-top: 20px;
+    color: #fff;
+}
+
+.message {
+    font-size: 1.2em;
+    margin: 20px auto;
+    width: 80%;
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4081;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#surprise {
+    display: none;
+    font-size: 1.5em;
+    margin-top: 20px;
+    color: white;
+}
+
+.candle {
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+.flame {
+    width: 20px;
+    height: 40px;
+    background: orange;
+    border-radius: 50%;
+    margin: 0 auto;
+    animation: flicker 0.2s infinite;
+}
+
+@keyframes flicker {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(1.1); }
+    100% { transform: scaleY(1); }
+}
+
+.gallery img {
+    width: 120px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.guestbook-entry {
+    background: rgba(255,255,255,0.9);
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 10px;
+    width: 70%;
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday, My Love 🎉</h1>
+
+<div class="message">
+    <p>To the most amazing person in my life,</p>
+    <p>May your day be filled with laughter, joy, and endless love. 
+    You deserve the whole world and more 💕</p>
+</div>
+
+<!-- Candle Section -->
+<div class="candle" onclick="blowCandle()">
+    <div id="flame" class="flame"></div>
+    <p>Click or blow into your mic to blow the candle 🕯️</p>
+</div>
+
+<div id="surprise">🎁 Surprise! You just unlocked a secret love message:  
+I love you more than words can ever say! 💖</div>
+
+<!-- Music -->
+<audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<h2>📸 Memory Gallery</h2>
+<input type="file" id="upload" multiple>
+<div class="gallery" id="gallery"></div>
+
+<h2>📖 Guestbook</h2>
+<input type="text" id="guestName" placeholder="Your name">
+<input type="text" id="guestMessage" placeholder="Your message">
+<select id="sticker">
+    <option>🎉</option>
+    <option>💖</option>
+    <option>🥳</option>
+    <option>🎂</option>
+</select>
+<button onclick="addGuestbook()">Leave Wish</button>
+<div id="guestbook"></div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// Confetti on load
+window.onload = () => {
+    confetti({
+        particleCount: 200,
+        spread: 100
+    });
+}
+
+// Blow Candle
+function blowCandle() {
+    document.getElementById("flame").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+}
+
+// Gallery Upload
+document.getElementById('upload').addEventListener('change', function(event) {
+    const gallery = document.getElementById('gallery');
+    for (let file of event.target.files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            gallery.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+// Guestbook
+function addGuestbook() {
+    const name = document.getElementById("guestName").value;
+    const message = document.getElementById("guestMessage").value;
+    const sticker = document.getElementById("sticker").value;
+    const entry = document.createElement("div");
+    entry.className = "guestbook-entry";
+    entry.innerHTML = "<strong>" + name + "</strong>: " + message + " " + sticker;
+    document.getElementById("guestbook").appendChild(entry);
+}
+</script>
+
+</body>
+</html>
